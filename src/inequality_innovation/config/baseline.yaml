@@ -1,0 +1,131 @@
+# Baseline configuration for Caiani–Russo–Gallegati (2017)
+# Values match Table 1 and Section 4 where applicable, mapped from the
+# vendored Java model (Model/modelInnovationDistribution3.xml) and source.
+
+meta:
+  seed: 1                # PRNG seed (JMAB MersenneTwister seed)
+  periods: 1000          # Typical baseline horizon (adjust as needed)
+
+population:
+  households:
+    workers: 2400
+    managers: 1119
+    top_managers: 400
+    researchers: 81
+    shares:
+      workers: 0.60
+      managers_researchers: 0.30
+      top_managers: 0.10
+  firms:
+    consumption: 100
+    capital: 10
+  banks: 5
+  government: 1
+  central_bank: 1
+
+households:
+  consumption:
+    persistence: 0.90
+    propensity:
+      workers: 0.95
+      managers_researchers: 0.85
+      top_managers: 0.75
+  wage_formation:
+    employment_wage_lag: 4
+    adaptive:
+      micro_threshold: 0.49
+      macro_threshold: 1.0
+      macro_adaptive_parameter: 1.0
+      micro_adaptive_parameter: 1.0
+      distribution_stdev: 0.015
+
+firms:
+  consumption:
+    inventory_share: 0.10
+    pricing:
+      markup: 0.318857
+      threshold: 0.10
+      adaptive_parameter: 1.0
+      distribution_stdev: 0.015
+    investment:
+      target_capacity_utilization: 0.80
+      target_cash_flow: 0.043447814
+      capacity_weight: 0.015
+      cashflow_rate_weight: 0.015
+    loan_length: 20
+    loan_amortization_type: 0
+  capital:
+    loan_length: 20
+    loan_amortization_type: 0
+    capital_amortization: 20
+    capital_duration: 20
+    capital_productivity: 1.0
+    labor_productivity: 0.0
+    shares:
+      managers: 0.30
+      researchers: 0.15
+      top_managers: 0.10
+      workers: 0.60
+    pricing:
+      markup: 0.05
+      threshold: 0.10
+      adaptive_parameter: 1.0
+      distribution_stdev: 0.015
+    rnd:
+      exp_parameter_innovation: 0.015
+      exp_parameter_imitation: 0.045
+      competitors_imitated: 2
+      distribution_stdev: 0.0100
+
+banks:
+  count: 5
+  rates:
+    loan: 0.0075
+    deposit: 0.0025
+    advances: 0.005
+    reserve: 0.0
+    bond: 0.0025
+  risk_aversion:
+    c: 3.922445
+    k: 21.513347
+
+government:
+  unemployment_benefit: 0.40
+  labor_turnover: 0.10
+  bonds_interest_rate: 0.0025
+  deficit_management:
+    adjustment_parameter: 0.05
+    deficit_lower_threshold: 0.02
+    deficit_upper_threshold: 0.05
+    multiplying_factor: 1.0
+  taxes:
+    profit: 0.18
+    income: 0.08
+    wealth: 0.05
+    progressiveness_exponent: 0.0   # theta baseline
+    strategy: 2
+    lag: 0
+
+matching:
+  switching_thresholds:
+    cheapest_lender: 0.15
+    most_paying_deposit: 0.15
+    cheapest_good_supplier: 0.15
+    best_quality_price_capital_supplier: 0.05
+
+distributions:
+  folded_normal:
+    stdev1: 0.015
+    stdev2: 0.030
+    stdev3: 0.0100
+  beta:
+    alpha: 0.0
+    beta: 0.0094
+  uniform:
+    min: 0.0
+    max: 0.01
+
+misc:
+  scaling_expectations: 0.25
+  turnover_firms: 0.05
+

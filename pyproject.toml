@@ -1,0 +1,20 @@
+[project]
+name = "inequality-innovation"
+version = "0.1.0"
+description = "Python replication of Caiani–Russo–Gallegati AB-SFC model"
+requires-python = ">=3.11"
+authors = [{name="Caiani Replication Team"}]
+readme = "README.md"
+dependencies = [
+  "numpy>=1.26",
+  "pandas>=2.2",
+  "pydantic>=2.7",
+  "statsmodels>=0.14",
+  "matplotlib>=3.8",
+  "tqdm>=4.66",
+  "pyyaml>=6.0.1"
+]
+[tool.pytest.ini_options]
+addopts = "-q"
+testpaths = ["tests"]
+
